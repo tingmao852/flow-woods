@@ -1,0 +1,169 @@
+@import '@fontsource/playfair-display/700.css';
+@import '@fontsource/caveat/400.css';
+@import '@fontsource/caveat/600.css';
+@import '@fontsource/inter/300.css';
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/500.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  color: #2d2a24;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.15);
+  border-radius: 4px;
+}
+
+/* Layered painterly background: a mood-tinted radial wash, a slow-drifting
+   cloud-light gradient, and a fractal-noise grain overlay to fake canvas
+   texture. --mood is set per-route by Layout.tsx. */
+.oil-painting {
+  --mood: #e8c9a0;
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 22% 12%, color-mix(in srgb, var(--mood) 75%, #fff 25%) 0%, transparent 48%),
+    radial-gradient(ellipse at 85% 90%, color-mix(in srgb, var(--mood) 55%, #2d2a24 40%) 0%, transparent 62%),
+    radial-gradient(ellipse at 8% 95%, color-mix(in srgb, var(--mood) 60%, #2d2a24 25%) 0%, transparent 55%),
+    radial-gradient(ellipse at 120% 0%, rgba(45, 42, 36, 0.25) 0%, transparent 55%),
+    linear-gradient(160deg, #e9dcc6 0%, #cdb99e 50%, #a8927c 100%);
+  background-size: 140% 140%, 150% 150%, 130% 130%, 120% 120%, 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.oil-painting::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.14'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.oil-painting::after {
+  content: '';
+  position: absolute;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(255, 255, 255, 0.3), transparent 55%),
+    radial-gradient(ellipse at 50% 100%, rgba(0, 0, 0, 0.22), transparent 60%);
+  animation: driftClouds 30s ease-in-out infinite alternate;
+}
+
+@keyframes driftClouds {
+  0% {
+    transform: translate3d(-4%, -2%, 0) scale(1.05);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translate3d(4%, 3%, 0) scale(1.15);
+    opacity: 1;
+  }
+}
+
+.oil-painting > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Torn-paper diary sheet */
+.paper-sheet {
+  background: #f5ede3;
+  background-image:
+    radial-gradient(circle at 12% 30%, rgba(150, 120, 80, 0.06) 0%, transparent 6%),
+    radial-gradient(circle at 80% 65%, rgba(150, 120, 80, 0.05) 0%, transparent 8%),
+    radial-gradient(circle at 55% 90%, rgba(150, 120, 80, 0.05) 0%, transparent 10%);
+  clip-path: polygon(
+    0% 1%, 3% 0%, 9% 1%, 15% 0%, 22% 1%, 29% 0%, 36% 1%, 44% 0%, 52% 1%, 60% 0%,
+    68% 1%, 76% 0%, 84% 1%, 92% 0%, 100% 1%,
+    100% 100%, 0% 100%
+  );
+}
+
+/* Only the 700 cut of Playfair Display is bundled (see @fontsource import
+   above) — pin the utility to that weight so it doesn't silently fall back
+   to a thin generic serif when no weight is specified. */
+.font-display {
+  font-weight: 700;
+}
+
+.brush-underline {
+  background-image: linear-gradient(transparent calc(100% - 2px), rgba(45, 42, 36, 0.35) 2px);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+.text-glow-amber {
+  filter: drop-shadow(0 0 10px rgba(212, 163, 115, 0.65));
+}
+
+.pressure-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(45, 42, 36, 0.15);
+  outline: none;
+}
+
+.pressure-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  cursor: grab;
+  background: radial-gradient(circle at 35% 30%, #f0c893, #d4a373 55%, #b07d4b 100%);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
+  transition: box-shadow 0.2s ease;
+}
+
+.pressure-slider:active::-webkit-slider-thumb {
+  cursor: grabbing;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35), 0 0 22px 6px rgba(212, 163, 115, 0.75);
+}
+
+.pressure-slider::-moz-range-thumb {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  cursor: grab;
+  background: radial-gradient(circle at 35% 30%, #f0c893, #d4a373 55%, #b07d4b 100%);
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .oil-painting::after {
+    animation: none;
+  }
+}
